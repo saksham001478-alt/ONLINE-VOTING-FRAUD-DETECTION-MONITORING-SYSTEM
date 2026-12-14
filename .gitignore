@@ -9,6 +9,9 @@ env/
 .env
 *.local
 
+# Personal Viva Study Guide (local only)
+OnlineVote_Complete_Viva_Study_Guide.pdf
+
 # OS / IDE
 .DS_Store
 Thumbs.db

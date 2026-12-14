@@ -40,6 +40,8 @@ erDiagram
 
 ```text
 ONLINE-VOTING-FRAUD-DETECTION-MONITORING-SYSTEM/
+├── OnlineVote.exe                       # Standalone Windows Executable (zero extra dependencies)
+├── run_onlinevote.bat                   # One-click Windows batch launcher
 ├── README.md
 ├── requirements.txt
 ├── docs/
@@ -55,6 +57,7 @@ ONLINE-VOTING-FRAUD-DETECTION-MONITORING-SYSTEM/
 │       ├── phase2_er_schema.sql         # Standalone Phase 2 ER relational DDL
 │       └── phase3_bcnf_schema.sql       # Standalone Phase 3 BCNF DDL, inserts & queries
 └── src/
+    ├── OnlineVoteApp.cs                 # C# source for OnlineVote.exe
     └── onlinevote_cli.py                # Interactive Python MySQL CLI console
 ```
 
@@ -94,7 +97,25 @@ ONLINE-VOTING-FRAUD-DETECTION-MONITORING-SYSTEM/
 
 ## Quick Start
 
-### Option A: MySQL Workbench / MySQL CLI (One-Step Setup)
+### Option A: One-Click Windows Executable (`OnlineVote.exe`)
+Simply double-click **`OnlineVote.exe`** (or **`run_onlinevote.bat`**), or run from PowerShell/CMD:
+
+```powershell
+.\OnlineVote.exe
+```
+
+What `OnlineVote.exe` does automatically:
+1. Detects your local `mysql.exe` (MySQL Server 8.0 / XAMPP / WAMP) and checks if the `MySQL80` Windows service is running (offering a 1-click UAC start prompt if stopped).
+2. Prompts for your MySQL credentials (`root` + password).
+3. Offers **1-click database initialization** (`sql/onlinevote_complete_setup.sql`) if `OnlineVote` is not created yet.
+4. Opens an **Interactive 12-Option Execution Console** to view tables, check live candidate tallies (`fn_candidate_vote_count`), check voter eligibility (`fn_is_voter_eligible`), cast trigger-validated votes (`trg_before_vote_insert` + `trg_after_vote_insert_audit`), run cursor summaries (`cur_active_rule_alert_summary`, `cur_process_open_alerts`), assign/resolve fraud investigations (`sp_create_missing_investigations`, `sp_resolve_investigation`), or run the **Full Automated Phase 3 & 4 Demo Suite** (`Option 12` or `.\OnlineVote.exe --user root --password YOUR_PASS --auto-demo`).
+
+*(To recompile `OnlineVote.exe` from source on any Windows machine without installing extra tools:)*
+```powershell
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /optimize+ /r:System.ServiceProcess.dll /out:OnlineVote.exe src\OnlineVoteApp.cs
+```
+
+### Option B: MySQL Workbench / MySQL CLI
 Run the master setup script, followed by the verification queries and Phase 4 demonstrations:
 
 ```bash
@@ -110,7 +131,7 @@ Or execute the modular scripts in order inside **MySQL Workbench**:
 4. `sql/04_stored_programs.sql`
 5. `sql/05_stored_programs_demo.sql`
 
-### Option B: Interactive Python Console
+### Option C: Interactive Python Console
 1. Install the MySQL connector dependency:
    ```bash
    pip install -r requirements.txt
